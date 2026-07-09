@@ -1,0 +1,806 @@
+{
+  "appTitle": {
+    "message": "LucidWebCode",
+    "description": "[appTitle]"
+  },
+  "appDescription": {
+    "message": "Análisis de seguridad estático para páginas web",
+    "description": "[appDescription]"
+  },
+  "dashboardTooltip": {
+    "message": "Panel",
+    "description": "[dashboardTooltip]"
+  },
+  "logsTooltip": {
+    "message": "Registros de Actividad",
+    "description": "[logsTooltip]"
+  },
+  "perSiteConfigTooltip": {
+    "message": "Configuración por sitio",
+    "description": "[perSiteConfigTooltip]"
+  },
+  "helpTooltip": {
+    "message": "Ayuda",
+    "description": "[helpTooltip]"
+  },
+  "toggleDarkModeTooltip": {
+    "message": "Cambiar modo oscuro",
+    "description": "[toggleDarkModeTooltip]"
+  },
+  "settingsTooltip": {
+    "message": "Configuración",
+    "description": "[settingsTooltip]"
+  },
+  "backButton": {
+    "message": "← Atrás",
+    "description": "[backButton]"
+  },
+  "analyzingPage": {
+    "message": "Analizando página...",
+    "description": "[analyzingPage]"
+  },
+  "paranoidModeActive": {
+    "message": "Modo Paranoico Activo",
+    "description": "[paranoidModeActive]"
+  },
+  "paranoidModeDesc": {
+    "message": "Scripts peligrosos bloqueados en esta página",
+    "description": "[paranoidModeDesc]"
+  },
+  "threatSummary": {
+    "message": "Resumen de Amenazas",
+    "description": "[threatSummary]"
+  },
+  "severityCritical": {
+    "message": "Crítico",
+    "description": "[severityCritical]"
+  },
+  "severityHigh": {
+    "message": "Alto",
+    "description": "[severityHigh]"
+  },
+  "severityMedium": {
+    "message": "Medio",
+    "description": "[severityMedium]"
+  },
+  "severityLow": {
+    "message": "Bajo",
+    "description": "[severityLow]"
+  },
+  "topFindings": {
+    "message": "Principales Hallazgos",
+    "description": "[topFindings]"
+  },
+  "noFindingsDetected": {
+    "message": "No se detectaron hallazgos",
+    "description": "[noFindingsDetected]"
+  },
+  "viewAllFindings": {
+    "message": "Ver Todos los Hallazgos",
+    "description": "[viewAllFindings]"
+  },
+  "trustSiteButton": {
+    "message": "Confiar en este Sitio",
+    "description": "[trustSiteButton]"
+  },
+  "viewBlockedOperations": {
+    "message": "Ver Operaciones Bloqueadas",
+    "description": "[viewBlockedOperations]"
+  },
+  "unableToAnalyzePage": {
+    "message": "No se puede analizar esta página",
+    "description": "[unableToAnalyzePage]"
+  },
+  "retryButton": {
+    "message": "Reintentar",
+    "description": "[retryButton]"
+  },
+  "urlLabel": {
+    "message": "URL:",
+    "description": "[urlLabel]"
+  },
+  "sizeLabel": {
+    "message": "Tamaño:",
+    "description": "[sizeLabel]"
+  },
+  "unableToAnalyzeRetry": {
+    "message": "No se puede analizar esta página. Intenta actualizar.",
+    "description": "[unableToAnalyzeRetry]"
+  },
+  "noAnalysisDataAvailable": {
+    "message": "No hay datos de análisis disponibles.",
+    "description": "[noAnalysisDataAvailable]"
+  },
+  "loading": {
+    "message": "Cargando...",
+    "description": "[loading]"
+  },
+  "noFindings": {
+    "message": "No se detectaron hallazgos de seguridad",
+    "description": "[noFindings]"
+  },
+  "errorLoadingAnalysis": {
+    "message": "Error al cargar el análisis.",
+    "description": "[errorLoadingAnalysis]"
+  },
+  "verdictSafe": {
+    "message": "Esta página parece segura para navegar",
+    "description": "[verdictSafe]"
+  },
+  "verdictLow": {
+    "message": "Se detectaron problemas de seguridad menores",
+    "description": "[verdictLow]"
+  },
+  "verdictMedium": {
+    "message": "Se encontraron varios problemas de seguridad",
+    "description": "[verdictMedium]"
+  },
+  "verdictHigh": {
+    "message": "Se detectaron amenazas significativas",
+    "description": "[verdictHigh]"
+  },
+  "verdictCritical": {
+    "message": "Se encontraron amenazas críticas de seguridad",
+    "description": "[verdictCritical]"
+  },
+  "verdictDefault": {
+    "message": "Análisis completado",
+    "description": "[verdictDefault]"
+  },
+  "unknownFinding": {
+    "message": "Desconocido",
+    "description": "[unknownFinding]"
+  },
+  "notAvailable": {
+    "message": "N/D",
+    "description": "[notAvailable]"
+  },
+  "noFindingsToDisplay": {
+    "message": "No hay hallazgos para mostrar",
+    "description": "[noFindingsToDisplay]"
+  },
+  "findingLabel": {
+    "message": "Hallazgo",
+    "description": "[findingLabel]"
+  },
+  "severityLabel": {
+    "message": "Severidad",
+    "description": "[severityLabel]"
+  },
+  "confidenceLabel": {
+    "message": "Confianza",
+    "description": "[confidenceLabel]"
+  },
+  "descriptionLabel": {
+    "message": "Descripción",
+    "description": "[descriptionLabel]"
+  },
+  "recommendationLabel": {
+    "message": "Recomendación",
+    "description": "[recommendationLabel]"
+  },
+  "matchedCodeLabel": {
+    "message": "Código Detectado",
+    "description": "[matchedCodeLabel]"
+  },
+  "cweLabel": {
+    "message": "CWE",
+    "description": "[cweLabel]"
+  },
+  "owaspLabel": {
+    "message": "OWASP",
+    "description": "[owaspLabel]"
+  },
+  "exportButton": {
+    "message": "Exportar",
+    "description": "[exportButton]"
+  },
+  "protectionLevel": {
+    "message": "Nivel de Protección",
+    "description": "[protectionLevel]"
+  },
+  "protectionLevelDesc": {
+    "message": "Elige qué tan estricto debe ser el análisis de seguridad",
+    "description": "[protectionLevelDesc]"
+  },
+  "informOnlyTitle": {
+    "message": "Solo Informar",
+    "description": "[informOnlyTitle]"
+  },
+  "informOnlyDesc": {
+    "message": "Mostrar hallazgos, sin bloqueo",
+    "description": "[informOnlyDesc]"
+  },
+  "cautiousTitle": {
+    "message": "Cauteloso (Recomendado)",
+    "description": "[cautiousTitle]"
+  },
+  "cautiousDesc": {
+    "message": "Advertir en sitios sospechosos",
+    "description": "[cautiousDesc]"
+  },
+  "strictTitle": {
+    "message": "Estricto",
+    "description": "[strictTitle]"
+  },
+  "strictDesc": {
+    "message": "Preguntar antes de sitios riesgosos",
+    "description": "[strictDesc]"
+  },
+  "paranoidTitle": {
+    "message": "Paranoico",
+    "description": "[paranoidTitle]"
+  },
+  "paranoidDesc": {
+    "message": "Protección máxima",
+    "description": "[paranoidDesc]"
+  },
+  "contentExclusions": {
+    "message": "Exclusiones de Contenido",
+    "description": "[contentExclusions]"
+  },
+  "contentExclusionsDesc": {
+    "message": "Omitir el análisis de ciertos tipos de contenido para un escaneo más rápido",
+    "description": "[contentExclusionsDesc]"
+  },
+  "labelImages": {
+    "message": "Imágenes",
+    "description": "[labelImages]"
+  },
+  "labelCSS": {
+    "message": "CSS",
+    "description": "[labelCSS]"
+  },
+  "labelFonts": {
+    "message": "Fuentes",
+    "description": "[labelFonts]"
+  },
+  "labelVideos": {
+    "message": "Videos",
+    "description": "[labelVideos]"
+  },
+  "labelExternalIframes": {
+    "message": "Iframes externos",
+    "description": "[labelExternalIframes]"
+  },
+  "labelCDNLibraries": {
+    "message": "Librerías CDN",
+    "description": "[labelCDNLibraries]"
+  },
+  "display": {
+    "message": "Pantalla",
+    "description": "[display]"
+  },
+  "darkMode": {
+    "message": "Modo Oscuro",
+    "description": "[darkMode]"
+  },
+  "language": {
+    "message": "Idioma",
+    "description": "[language]"
+  },
+  "dataManagement": {
+    "message": "Gestión de Datos",
+    "description": "[dataManagement]"
+  },
+  "clearData": {
+    "message": "Borrar Todos los Datos",
+    "description": "[clearData]"
+  },
+  "saveButton": {
+    "message": "Guardar Configuración",
+    "description": "[saveButton]"
+  },
+  "resetToDefault": {
+    "message": "Restablecer Predeterminado",
+    "description": "[resetToDefault]"
+  },
+  "protectionLevelForSite": {
+    "message": "Nivel de Protección para Este Sitio",
+    "description": "[protectionLevelForSite]"
+  },
+  "overrideGlobalDesc": {
+    "message": "Anular la configuración global de protección para este dominio",
+    "description": "[overrideGlobalDesc]"
+  },
+  "useGlobalSetting": {
+    "message": "Usar Configuración Global",
+    "description": "[useGlobalSetting]"
+  },
+  "useGlobalSettingDesc": {
+    "message": "Aplicar el nivel de protección predeterminado",
+    "description": "[useGlobalSettingDesc]"
+  },
+  "cautiousPerSiteDesc": {
+    "message": "Advertir ante actividad sospechosa",
+    "description": "[cautiousPerSiteDesc]"
+  },
+  "trustRating": {
+    "message": "Calificación de Confianza",
+    "description": "[trustRating]"
+  },
+  "howMuchTrust": {
+    "message": "¿Cuánto confías en este sitio?",
+    "description": "[howMuchTrust]"
+  },
+  "notRated": {
+    "message": "Sin calificar",
+    "description": "[notRated]"
+  },
+  "doNotTrust": {
+    "message": "No confiar",
+    "description": "[doNotTrust]"
+  },
+  "lowTrust": {
+    "message": "Confianza baja",
+    "description": "[lowTrust]"
+  },
+  "moderateTrust": {
+    "message": "Confianza moderada",
+    "description": "[moderateTrust]"
+  },
+  "highTrust": {
+    "message": "Confianza alta",
+    "description": "[highTrust]"
+  },
+  "fullyTrust": {
+    "message": "Confianza total",
+    "description": "[fullyTrust]"
+  },
+  "customContentExclusions": {
+    "message": "Exclusiones de Contenido Personalizadas",
+    "description": "[customContentExclusions]"
+  },
+  "overrideExclusionsDesc": {
+    "message": "Anular las exclusiones globales solo para este sitio",
+    "description": "[overrideExclusionsDesc]"
+  },
+  "skipImages": {
+    "message": "Omitir Imágenes",
+    "description": "[skipImages]"
+  },
+  "skipCSS": {
+    "message": "Omitir CSS",
+    "description": "[skipCSS]"
+  },
+  "skipFonts": {
+    "message": "Omitir Fuentes",
+    "description": "[skipFonts]"
+  },
+  "skipMinifiedCode": {
+    "message": "Omitir Código Minificado",
+    "description": "[skipMinifiedCode]"
+  },
+  "saveConfiguration": {
+    "message": "Guardar Configuración del Sitio",
+    "description": "[saveConfiguration]"
+  },
+  "removeConfiguration": {
+    "message": "Eliminar Configuración",
+    "description": "[removeConfiguration]"
+  },
+  "configuredSites": {
+    "message": "Sitios Configurados",
+    "description": "[configuredSites]"
+  },
+  "noSitesConfigured": {
+    "message": "No hay sitios configurados aún",
+    "description": "[noSitesConfigured]"
+  },
+  "configuredOnLabel": {
+    "message": "Configurado:",
+    "description": "[configuredOnLabel]"
+  },
+  "protectionColonLabel": {
+    "message": "Protección:",
+    "description": "[protectionColonLabel]"
+  },
+  "trustColonLabel": {
+    "message": "Confianza:",
+    "description": "[trustColonLabel]"
+  },
+  "editButton": {
+    "message": "Editar",
+    "description": "[editButton]"
+  },
+  "removeButton": {
+    "message": "Eliminar",
+    "description": "[removeButton]"
+  },
+  "blockedOperationsTitle": {
+    "message": "🚫 Operaciones Bloqueadas (Modo Paranoico)",
+    "description": "[blockedOperationsTitle]"
+  },
+  "blockedOperationsDesc": {
+    "message": "Las siguientes operaciones peligrosas fueron bloqueadas en esta página:",
+    "description": "[blockedOperationsDesc]"
+  },
+  "loadingBlockedOps": {
+    "message": "Cargando operaciones bloqueadas...",
+    "description": "[loadingBlockedOps]"
+  },
+  "noOperationsBlocked": {
+    "message": "No se bloquearon operaciones.",
+    "description": "[noOperationsBlocked]"
+  },
+  "totalBlockedLabel": {
+    "message": "Total:",
+    "description": "[totalBlockedLabel]"
+  },
+  "dangerousOperationsBlockedSuffix": {
+    "message": "operación(es) peligrosa(s) bloqueada(s)",
+    "description": "[dangerousOperationsBlockedSuffix]"
+  },
+  "blockedTimesSuffix": {
+    "message": "vez(veces)",
+    "description": "[blockedTimesSuffix]"
+  },
+  "evalDesc": {
+    "message": "Evaluación de código dinámico vía eval()",
+    "description": "[evalDesc]"
+  },
+  "functionDesc": {
+    "message": "Código dinámico vía constructor Function()",
+    "description": "[functionDesc]"
+  },
+  "setTimeoutDesc": {
+    "message": "Ejecución de código temporizada vía setTimeout(string)",
+    "description": "[setTimeoutDesc]"
+  },
+  "setIntervalDesc": {
+    "message": "Código repetitivo vía setInterval(string)",
+    "description": "[setIntervalDesc]"
+  },
+  "dynamicImportDesc": {
+    "message": "Importaciones dinámicas de módulos",
+    "description": "[dynamicImportDesc]"
+  },
+  "activityLogsTitle": {
+    "message": "📋 Registros de Actividad",
+    "description": "[activityLogsTitle]"
+  },
+  "filterAll": {
+    "message": "Todos",
+    "description": "[filterAll]"
+  },
+  "filterFindings": {
+    "message": "Hallazgos",
+    "description": "[filterFindings]"
+  },
+  "filterErrors": {
+    "message": "Errores",
+    "description": "[filterErrors]"
+  },
+  "loadingLogs": {
+    "message": "Cargando registros...",
+    "description": "[loadingLogs]"
+  },
+  "noLogsYet": {
+    "message": "No hay registros disponibles aún. ¡Analiza algunas páginas!",
+    "description": "[noLogsYet]"
+  },
+  "errorLoadingLogs": {
+    "message": "Error al cargar registros",
+    "description": "[errorLoadingLogs]"
+  },
+  "dashboardTitle": {
+    "message": "📊 Panel",
+    "description": "[dashboardTitle]"
+  },
+  "pagesAnalyzed": {
+    "message": "Páginas Analizadas",
+    "description": "[pagesAnalyzed]"
+  },
+  "threatsFound": {
+    "message": "Amenazas Encontradas",
+    "description": "[threatsFound]"
+  },
+  "blockedLabel": {
+    "message": "Bloqueado",
+    "description": "[blockedLabel]"
+  },
+  "bypassesLabel": {
+    "message": "Omisiones",
+    "description": "[bypassesLabel]"
+  },
+  "threatsByCategory": {
+    "message": "Amenazas por Categoría",
+    "description": "[threatsByCategory]"
+  },
+  "noThreatData": {
+    "message": "Sin datos de amenazas",
+    "description": "[noThreatData]"
+  },
+  "topDangerousDomains": {
+    "message": "🔴 Dominios Más Peligrosos",
+    "description": "[topDangerousDomains]"
+  },
+  "noDangerousDomains": {
+    "message": "No se detectaron dominios peligrosos",
+    "description": "[noDangerousDomains]"
+  },
+  "noDangerousDomainsYet": {
+    "message": "Aún no hay dominios peligrosos",
+    "description": "[noDangerousDomainsYet]"
+  },
+  "threatsColonLabel": {
+    "message": "Amenazas:",
+    "description": "[threatsColonLabel]"
+  },
+  "lastColonLabel": {
+    "message": "Última:",
+    "description": "[lastColonLabel]"
+  },
+  "protectionPresets": {
+    "message": "⚡ Perfiles de Protección",
+    "description": "[protectionPresets]"
+  },
+  "presetLight": {
+    "message": "Navegación Ligera (Solo Informar)",
+    "description": "[presetLight]"
+  },
+  "presetBalanced": {
+    "message": "Equilibrado (Cauteloso)",
+    "description": "[presetBalanced]"
+  },
+  "presetSecurity": {
+    "message": "Enfocado en Seguridad (Estricto)",
+    "description": "[presetSecurity]"
+  },
+  "presetParanoid": {
+    "message": "Protección Máxima (Paranoico)",
+    "description": "[presetParanoid]"
+  },
+  "quickActions": {
+    "message": "⚙️ Acciones Rápidas",
+    "description": "[quickActions]"
+  },
+  "quickExportAllBtn": {
+    "message": "📤 Exportar Todos los Datos",
+    "description": "[quickExportAllBtn]"
+  },
+  "quickBackupSettingsBtn": {
+    "message": "💾 Respaldar Configuración",
+    "description": "[quickBackupSettingsBtn]"
+  },
+  "quickImportSettingsBtn": {
+    "message": "📥 Importar Configuración",
+    "description": "[quickImportSettingsBtn]"
+  },
+  "quickResetDefaultsBtn": {
+    "message": "🔄 Restablecer Predeterminados",
+    "description": "[quickResetDefaultsBtn]"
+  },
+  "importSuccessMsg": {
+    "message": "✓ ¡Configuración importada correctamente!",
+    "description": "[importSuccessMsg]"
+  },
+  "importFailedMsg": {
+    "message": "✗ Error al importar: {error}",
+    "description": "[importFailedMsg]"
+  },
+  "invalidSettingsFile": {
+    "message": "Archivo de configuración inválido",
+    "description": "[invalidSettingsFile]"
+  },
+  "howLucidWorks": {
+    "message": "Cómo Funciona LucidWebCode",
+    "description": "[howLucidWorks]"
+  },
+  "understandingRiskScores": {
+    "message": "Entendiendo las Puntuaciones de Riesgo",
+    "description": "[understandingRiskScores]"
+  },
+  "riskSafeTitle": {
+    "message": "Seguro",
+    "description": "[riskSafeTitle]"
+  },
+  "riskSafeDesc": {
+    "message": "No se detectaron amenazas significativas",
+    "description": "[riskSafeDesc]"
+  },
+  "riskLowTitle": {
+    "message": "Riesgo Bajo",
+    "description": "[riskLowTitle]"
+  },
+  "riskLowDesc": {
+    "message": "Advertencias menores, generalmente seguro",
+    "description": "[riskLowDesc]"
+  },
+  "riskMediumTitle": {
+    "message": "Riesgo Medio",
+    "description": "[riskMediumTitle]"
+  },
+  "riskMediumDesc": {
+    "message": "Considera alternativas si están disponibles",
+    "description": "[riskMediumDesc]"
+  },
+  "riskHighTitle": {
+    "message": "Riesgo Alto",
+    "description": "[riskHighTitle]"
+  },
+  "riskHighDesc": {
+    "message": "Se detectaron amenazas serias",
+    "description": "[riskHighDesc]"
+  },
+  "riskCriticalTitle": {
+    "message": "Crítico",
+    "description": "[riskCriticalTitle]"
+  },
+  "riskCriticalDesc": {
+    "message": "Muy peligroso, evitar si es posible",
+    "description": "[riskCriticalDesc]"
+  },
+  "privacySectionTitle": {
+    "message": "Privacidad",
+    "description": "[privacySectionTitle]"
+  },
+  "privacyLine1": {
+    "message": "LucidWebCode analiza las páginas localmente en tu ordenador",
+    "description": "[privacyLine1]"
+  },
+  "privacyLine2": {
+    "message": "Cero transmisión de datos: nada se envía a servidores externos",
+    "description": "[privacyLine2]"
+  },
+  "privacyLine3": {
+    "message": "Tienes control total: borra los datos cuando quieras",
+    "description": "[privacyLine3]"
+  },
+  "protectionLevelsExplained": {
+    "message": "Niveles de Protección Explicados",
+    "description": "[protectionLevelsExplained]"
+  },
+  "informOnlyHelp": {
+    "message": "Ve todos los hallazgos, pero nunca bloquea ni advierte. Aprende a tu ritmo.",
+    "description": "[informOnlyHelp]"
+  },
+  "cautiousHelp": {
+    "message": "Advierte en sitios de riesgo medio/alto. Buen equilibrio entre seguridad y usabilidad.",
+    "description": "[cautiousHelp]"
+  },
+  "strictHelp": {
+    "message": "Pregunta antes de entrar a sitios de alto riesgo. Protección máxima.",
+    "description": "[strictHelp]"
+  },
+  "paranoidHelp": {
+    "message": "Bloquea todos los sitios riesgosos. Algunos sitios legítimos pueden no funcionar correctamente.",
+    "description": "[paranoidHelp]"
+  },
+  "tipsSectionTitle": {
+    "message": "Consejos",
+    "description": "[tipsSectionTitle]"
+  },
+  "tip1": {
+    "message": "Confía en los sitios que reconozcas en la configuración para reducir falsas alarmas",
+    "description": "[tip1]"
+  },
+  "tip2": {
+    "message": "Activa el modo oscuro para una lectura más cómoda por la noche",
+    "description": "[tip2]"
+  },
+  "tip3": {
+    "message": "Revisa la vista de detalles para entender amenazas específicas",
+    "description": "[tip3]"
+  },
+  "tip4": {
+    "message": "Esta extensión complementa, no reemplaza, otras herramientas de seguridad",
+    "description": "[tip4]"
+  },
+  "reportIssuesLink": {
+    "message": "Reportar Problemas",
+    "description": "[reportIssuesLink]"
+  },
+  "settingsSavedMsg": {
+    "message": "✓ Configuración guardada correctamente",
+    "description": "[settingsSavedMsg]"
+  },
+  "settingsSaveFailedMsg": {
+    "message": "✗ Error al guardar la configuración",
+    "description": "[settingsSaveFailedMsg]"
+  },
+  "confirmResetSettings": {
+    "message": "¿Seguro que quieres restablecer toda la configuración a los valores predeterminados?",
+    "description": "[confirmResetSettings]"
+  },
+  "settingsResetMsg": {
+    "message": "✓ Configuración restablecida",
+    "description": "[settingsResetMsg]"
+  },
+  "settingsResetFailedMsg": {
+    "message": "✗ Error al restablecer la configuración",
+    "description": "[settingsResetFailedMsg]"
+  },
+  "confirmClearData": {
+    "message": "¿Borrar todos los datos de LucidWebCode? Esto no se puede deshacer.",
+    "description": "[confirmClearData]"
+  },
+  "dataClearMsg": {
+    "message": "✓ Todos los datos borrados",
+    "description": "[dataClearMsg]"
+  },
+  "dataClearFailedMsg": {
+    "message": "✗ Error al borrar los datos",
+    "description": "[dataClearFailedMsg]"
+  },
+  "trustSiteAddedMsg": {
+    "message": "Se agregó {domain} a los sitios de confianza. Actualiza la página para aplicar los cambios.",
+    "description": "[trustSiteAddedMsg]"
+  },
+  "noFindingsToExportMsg": {
+    "message": "No hay hallazgos para exportar",
+    "description": "[noFindingsToExportMsg]"
+  },
+  "findingsExportedMsg": {
+    "message": "✓ Hallazgos exportados",
+    "description": "[findingsExportedMsg]"
+  },
+  "configSavedForMsg": {
+    "message": "✓ Configuración guardada para {domain}",
+    "description": "[configSavedForMsg]"
+  },
+  "configSaveFailedMsg": {
+    "message": "✗ Error al guardar la configuración",
+    "description": "[configSaveFailedMsg]"
+  },
+  "confirmRemoveConfigMsg": {
+    "message": "¿Eliminar la configuración de {domain}?",
+    "description": "[confirmRemoveConfigMsg]"
+  },
+  "configRemovedForMsg": {
+    "message": "✓ Configuración eliminada para {domain}",
+    "description": "[configRemovedForMsg]"
+  },
+  "configRemoveFailedMsg": {
+    "message": "✗ Error al eliminar la configuración",
+    "description": "[configRemoveFailedMsg]"
+  },
+  "confirmResetDefaultsMsg": {
+    "message": "¿Restablecer toda la configuración a los valores predeterminados? Esto no se puede deshacer.",
+    "description": "[confirmResetDefaultsMsg]"
+  },
+  "settingsBackedUpMsg": {
+    "message": "¡Configuración respaldada!",
+    "description": "[settingsBackedUpMsg]"
+  },
+  "settingsResetDoneMsg": {
+    "message": "¡Configuración restablecida!",
+    "description": "[settingsResetDoneMsg]"
+  },
+  "presetAppliedMsg": {
+    "message": "Nivel de protección establecido en: {level}",
+    "description": "[presetAppliedMsg]"
+  },
+  "titleMain": {
+    "message": "LucidWebCode",
+    "description": "[titleMain]"
+  },
+  "titleDetails": {
+    "message": "Hallazgos",
+    "description": "[titleDetails]"
+  },
+  "titleSettings": {
+    "message": "Configuración",
+    "description": "[titleSettings]"
+  },
+  "titleHelp": {
+    "message": "Ayuda",
+    "description": "[titleHelp]"
+  },
+  "titleLogs": {
+    "message": "Registros de Actividad",
+    "description": "[titleLogs]"
+  },
+  "titleDashboard": {
+    "message": "Panel",
+    "description": "[titleDashboard]"
+  },
+  "titlePerSite": {
+    "message": "Configuración por Sitio",
+    "description": "[titlePerSite]"
+  },
+  "titleBlockerLogs": {
+    "message": "Operaciones Bloqueadas",
+    "description": "[titleBlockerLogs]"
+  }
+}

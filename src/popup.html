@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LucidWebCode</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <button id="backBtn" class="back-btn" style="display: none" data-i18n="backButton">← Back</button>
+        <h1 id="pageTitle" data-i18n="titleMain">LucidWebCode</h1>
+      </div>
+      <div class="header-icons">
+        <button id="dashboardBtn" class="icon-btn" data-i18n-title="dashboardTooltip" title="Dashboard">
+          📊
+        </button>
+        <button id="logsBtn" class="icon-btn" data-i18n-title="logsTooltip" title="Activity Logs">
+          📋
+        </button>
+        <button id="perSiteBtn" class="icon-btn" data-i18n-title="perSiteConfigTooltip" title="Per-site config">
+          🌐
+        </button>
+        <button id="helpBtn" class="icon-btn" data-i18n-title="helpTooltip" title="Help">
+          ❓
+        </button>
+        <button id="darkModeToggle" class="icon-btn" data-i18n-title="toggleDarkModeTooltip" title="Toggle dark mode">
+          🌙
+        </button>
+        <button id="settingsBtn" class="icon-btn" data-i18n-title="settingsTooltip" title="Settings">
+          ⚙️
+        </button>
+      </div>
+    </div>
+
+    <!-- Main View -->
+    <div id="mainView" class="view active">
+      <!-- Loading State -->
+      <div id="loadingState" class="state">
+        <div class="loading-spinner"></div>
+        <p data-i18n="analyzingPage">Analyzing page...</p>
+      </div>
+
+      <!-- Analysis Complete -->
+      <div id="analysisState" class="state active">
+        <!-- Blocker Active Indicator (Firefox Paranoid mode) -->
+        <div id="blockerBanner" style="display: none; padding: 10px 12px; margin-bottom: 12px; background: #ef4444; border-radius: 6px; color: white; font-size: 13px; line-height: 1.4; text-align: center;">
+          🚫 <strong data-i18n="paranoidModeActive">Paranoid Mode Active</strong> — <span data-i18n="paranoidModeDesc">Dangerous scripts blocked on this page</span>
+        </div>
+
+        <div class="risk-section">
+          <div class="risk-score">
+            <div class="score-value" id="riskScore">--</div>
+            <div class="score-label">/100</div>
+          </div>
+          <div class="risk-bar">
+            <div id="riskBar" class="risk-bar-fill"></div>
+          </div>
+          <div class="risk-level" id="riskLevel" data-i18n="loading">Loading...</div>
+          <div class="verdict" id="verdict" data-i18n="analyzingPage">Analyzing security...</div>
+        </div>
+
+        <div class="findings-summary">
+          <h3 data-i18n="threatSummary">Threat Summary</h3>
+          <div id="findingsSummary" class="summary-grid">
+            <div class="summary-item">
+              <span class="summary-label" data-i18n="severityCritical">Critical</span>
+              <span class="summary-count critical" id="criticalCount">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label" data-i18n="severityHigh">High</span>
+              <span class="summary-count high" id="highCount">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label" data-i18n="severityMedium">Medium</span>
+              <span class="summary-count medium" id="mediumCount">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label" data-i18n="severityLow">Low</span>
+              <span class="summary-count low" id="lowCount">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="findings-list">
+          <h3 data-i18n="topFindings">Top Findings</h3>
+          <div id="findingsList" class="list">
+            <p class="placeholder" data-i18n="noFindingsDetected">No findings detected</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="viewDetailsBtn" class="btn btn-primary" data-i18n="viewAllFindings">View All Findings</button>
+          <button id="trustSiteBtn" class="btn btn-secondary" data-i18n="trustSiteButton">Trust This Site</button>
+          <button id="viewBlockerLogsBtn" class="btn btn-secondary" style="display: none; width: 100%; margin-top: 8px;" data-i18n="viewBlockedOperations">
+            🚫 View Blocked Operations
+          </button>
+        </div>
+      </div>
+
+      <!-- Error State -->
+      <div id="errorState" class="state">
+        <div class="error-icon">⚠️</div>
+        <p id="errorMessage" data-i18n="unableToAnalyzePage">Unable to analyze this page</p>
+        <button id="retryBtn" class="btn btn-primary" style="width: 100%; margin-top: 12px;" data-i18n="retryButton">
+          Retry
+        </button>
+      </div>
+
+      <!-- Page Info -->
+      <div class="page-info">
+        <div id="pageUrl" class="info-item">
+          <span class="info-label" data-i18n="urlLabel">URL:</span>
+          <span class="info-value">--</span>
+        </div>
+        <div id="pageSize" class="info-item">
+          <span class="info-label" data-i18n="sizeLabel">Size:</span>
+          <span class="info-value">-- KB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Details View -->
+    <div id="detailsView" class="view">
+      <div id="detailsContent" class="details-content">
+        <p class="placeholder" data-i18n="loading">Loading details...</p>
+      </div>
+      <div class="details-actions">
+        <button id="exportBtn" class="btn btn-secondary" data-i18n="exportButton">Export</button>
+        <button id="backFromDetailsBtn" class="btn btn-primary" data-i18n="backButton">Back</button>
+      </div>
+    </div>
+
+    <!-- Settings View -->
+    <div id="settingsView" class="view">
+      <div class="settings-content">
+        <div class="settings-section">
+          <h3 data-i18n="protectionLevel">Protection Level</h3>
+          <p class="section-description" data-i18n="protectionLevelDesc">Choose how strict the security analysis should be</p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="protectionLevel" value="inform_only" />
+              <div>
+                <span class="option-title" data-i18n="informOnlyTitle">Inform Only</span>
+                <span class="option-desc" data-i18n="informOnlyDesc">Show findings, no blocking</span>
+              </div>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="protectionLevel" value="cautious" checked />
+              <div>
+                <span class="option-title" data-i18n="cautiousTitle">Cautious (Recommended)</span>
+                <span class="option-desc" data-i18n="cautiousDesc">Warn on suspicious sites</span>
+              </div>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="protectionLevel" value="strict" />
+              <div>
+                <span class="option-title" data-i18n="strictTitle">Strict</span>
+                <span class="option-desc" data-i18n="strictDesc">Ask before risky sites</span>
+              </div>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="protectionLevel" value="paranoid" />
+              <div>
+                <span class="option-title" data-i18n="paranoidTitle">Paranoid</span>
+                <span class="option-desc" data-i18n="paranoidDesc">Maximum protection</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3 data-i18n="contentExclusions">Content Exclusions</h3>
+          <p class="section-description" data-i18n="contentExclusionsDesc">Skip analyzing certain content types for faster scanning</p>
+          <div class="checkbox-group">
+            <label class="checkbox-option">
+              <input type="checkbox" name="exclusion" value="images" checked />
+              <span data-i18n="labelImages">Images</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="exclusion" value="css" checked />
+              <span data-i18n="labelCSS">CSS</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="exclusion" value="fonts" checked />
+              <span data-i18n="labelFonts">Fonts</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="exclusion" value="videos" checked />
+              <span data-i18n="labelVideos">Videos</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="exclusion" value="externalIframes" checked />
+              <span data-i18n="labelExternalIframes">External iframes</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="exclusion" value="cdnLibraries" checked />
+              <span data-i18n="labelCDNLibraries">CDN Libraries</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3 data-i18n="display">Display</h3>
+          <label class="checkbox-option">
+            <input type="checkbox" id="darkModeCheckbox" checked />
+            <span data-i18n="darkMode">Dark Mode</span>
+          </label>
+          <div class="select-option" style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <span data-i18n="language">Language</span>
+            <select id="languageSelect" style="flex: 1; max-width: 160px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--color-border, #444); background: var(--color-bg-secondary, #2a2a2a); color: inherit;">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="it">Italiano</option>
+              <option value="pt">Português</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3 data-i18n="dataManagement">Data Management</h3>
+          <button id="clearDataBtn" class="btn btn-secondary" style="width: 100%" data-i18n="clearData">
+            Clear All Data
+          </button>
+        </div>
+
+        <div class="settings-actions">
+          <button id="saveSettingsBtn" class="btn btn-primary" data-i18n="saveButton">Save Settings</button>
+          <button id="resetSettingsBtn" class="btn btn-secondary" data-i18n="resetToDefault">Reset to Default</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-Site Config View -->
+    <div id="perSiteView" class="view">
+      <div class="per-site-content">
+        <div id="currentSiteBanner" class="site-banner">
+          <div id="currentSiteInfo"></div>
+          <div id="siteActions" class="site-actions"></div>
+        </div>
+
+        <div class="settings-section">
+          <h3 data-i18n="protectionLevelForSite">Protection Level for This Site</h3>
+          <p class="section-description" data-i18n="overrideGlobalDesc">Override global protection settings for this domain</p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="perSiteProtectionLevel" value="default" />
+              <div>
+                <span class="option-title" data-i18n="useGlobalSetting">Use Global Setting</span>
+                <span class="option-desc" data-i18n="useGlobalSettingDesc">Apply default protection level</span>
+              </div>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="perSiteProtectionLevel" value="inform_only" />
+              <div>
+                <span class="option-title" data-i18n="informOnlyTitle">Inform Only</span>
+                <span class="option-desc" data-i18n="informOnlyDesc">Show findings, no blocking</span>
+              </div>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="perSiteProtectionLevel" value="cautious" />
+              <div>
+                <span class="option-title" data-i18n="cautiousTitle">Cautious</span>
+                <span class="option-desc" data-i18n="cautiousPerSiteDesc">Warn on suspicious activity</span>
+              </div>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="perSiteProtectionLevel" value="strict" />
+              <div>
+                <span class="option-title" data-i18n="strictTitle">Strict</span>
+                <span class="option-desc" data-i18n="strictDesc">Ask before risky sites</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3 data-i18n="trustRating">Trust Rating</h3>
+          <p class="section-description" data-i18n="howMuchTrust">How much do you trust this site?</p>
+          <div id="trustStars" class="trust-stars">
+            <button class="trust-star" data-rating="1">★</button>
+            <button class="trust-star" data-rating="2">★</button>
+            <button class="trust-star" data-rating="3">★</button>
+            <button class="trust-star" data-rating="4">★</button>
+            <button class="trust-star" data-rating="5">★</button>
+          </div>
+          <div id="trustLabel" class="trust-label" data-i18n="notRated">Not rated</div>
+        </div>
+
+        <div class="settings-section">
+          <h3 data-i18n="customContentExclusions">Custom Content Exclusions</h3>
+          <p class="section-description" data-i18n="overrideExclusionsDesc">Override global exclusions for this site only</p>
+          <div class="checkbox-group">
+            <label class="checkbox-option">
+              <input type="checkbox" name="perSiteExclusion" value="images" />
+              <span data-i18n="skipImages">Skip Images</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="perSiteExclusion" value="css" />
+              <span data-i18n="skipCSS">Skip CSS</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="perSiteExclusion" value="fonts" />
+              <span data-i18n="skipFonts">Skip Fonts</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="perSiteExclusion" value="minifiedCode" />
+              <span data-i18n="skipMinifiedCode">Skip Minified Code</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-actions">
+          <button id="savePerSiteBtn" class="btn btn-primary" data-i18n="saveConfiguration">Save Site Config</button>
+          <button id="removePerSiteBtn" class="btn btn-secondary" data-i18n="removeConfiguration">Remove Config</button>
+        </div>
+
+        <div id="perSiteList" class="per-site-list">
+          <h3 data-i18n="configuredSites">Configured Sites</h3>
+          <div id="configuredSites" class="sites-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blocker Logs View -->
+    <div id="blockerLogsView" class="view">
+      <div class="details-content">
+        <h3 style="margin-top: 0;" data-i18n="blockedOperationsTitle">🚫 Blocked Operations (Paranoid Mode)</h3>
+        <p style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 12px;" data-i18n="blockedOperationsDesc">
+          The following dangerous operations were blocked on this page:
+        </p>
+        <div id="blockerLogsList" style="font-size: 12px; line-height: 1.6; background: var(--color-bg-secondary, #1a1a1a); padding: 10px; border-radius: 6px; max-height: 300px; overflow-y: auto;">
+          <p style="color: var(--color-text-secondary);" data-i18n="loadingBlockedOps">Loading blocked operations...</p>
+        </div>
+      </div>
+      <div class="details-actions">
+        <button id="backFromBlockerLogsBtn" class="btn btn-primary" data-i18n="backButton">Back</button>
+      </div>
+    </div>
+
+    <!-- Activity Logs View (v1.1.0) -->
+    <div id="logsView" class="view">
+      <div class="logs-content" style="padding: 0; display: flex; flex-direction: column; height: 100%;">
+        <div style="padding: 12px; border-bottom: 1px solid var(--color-border, #333);">
+          <h3 style="margin: 0 0 12px 0;" data-i18n="activityLogsTitle">📋 Activity Logs</h3>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button id="filterAllBtn" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px; flex: 1; min-width: 60px;" data-i18n="filterAll">All</button>
+            <button id="filterFindingsBtn" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px; flex: 1; min-width: 60px;" data-i18n="filterFindings">Findings</button>
+            <button id="filterErrorsBtn" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px; flex: 1; min-width: 60px;" data-i18n="filterErrors">Errors</button>
+          </div>
+        </div>
+        <div id="logsList" style="flex: 1; overflow-y: auto; padding: 12px; font-size: 12px; line-height: 1.5;">
+          <p style="color: var(--color-text-secondary);" data-i18n="loadingLogs">Loading logs...</p>
+        </div>
+        <div style="padding: 12px; border-top: 1px solid var(--color-border, #333); display: flex; gap: 6px;">
+          <button id="exportLogsBtn" class="btn btn-secondary" style="flex: 1;" data-i18n="exportButton">Export</button>
+          <button id="backFromLogsBtn" class="btn btn-primary" style="flex: 1;" data-i18n="backButton">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard View (v1.1.0) -->
+    <div id="dashboardView" class="view">
+      <div class="dashboard-content" style="overflow-y: auto; padding: 12px;">
+        <h3 style="margin-top: 0;" data-i18n="dashboardTitle">📊 Dashboard</h3>
+
+        <!-- Stats Cards -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+          <div style="background: var(--color-bg-secondary, #2a2a2a); padding: 10px; border-radius: 6px; text-align: center;">
+            <div style="font-size: 24px; font-weight: bold; color: var(--color-primary, #60a5fa);" id="statAnalyzed">0</div>
+            <div style="font-size: 11px; color: var(--color-text-secondary);" data-i18n="pagesAnalyzed">Pages Analyzed</div>
+          </div>
+          <div style="background: var(--color-bg-secondary, #2a2a2a); padding: 10px; border-radius: 6px; text-align: center;">
+            <div style="font-size: 24px; font-weight: bold; color: #ef4444;" id="statThreats">0</div>
+            <div style="font-size: 11px; color: var(--color-text-secondary);" data-i18n="threatsFound">Threats Found</div>
+          </div>
+          <div style="background: var(--color-bg-secondary, #2a2a2a); padding: 10px; border-radius: 6px; text-align: center;">
+            <div style="font-size: 24px; font-weight: bold; color: #4ade80;" id="statBlocked">0</div>
+            <div style="font-size: 11px; color: var(--color-text-secondary);" data-i18n="blockedLabel">Blocked</div>
+          </div>
+          <div style="background: var(--color-bg-secondary, #2a2a2a); padding: 10px; border-radius: 6px; text-align: center;">
+            <div style="font-size: 24px; font-weight: bold; color: #fbbf24;" id="statBypasses">0</div>
+            <div style="font-size: 11px; color: var(--color-text-secondary);" data-i18n="bypassesLabel">Bypasses</div>
+          </div>
+        </div>
+
+        <!-- Pie Chart -->
+        <div style="background: var(--color-bg-secondary, #2a2a2a); padding: 12px; border-radius: 6px; margin-bottom: 16px;">
+          <h4 style="margin: 0 0 10px 0; font-size: 13px;" data-i18n="threatsByCategory">Threats by Category</h4>
+          <svg id="threatsPieChart" style="width: 100%; height: 120px;"></svg>
+        </div>
+
+        <!-- Dangerous Domains -->
+        <div style="background: var(--color-bg-secondary, #2a2a2a); padding: 12px; border-radius: 6px; margin-bottom: 16px;">
+          <h4 style="margin: 0 0 10px 0; font-size: 13px;" data-i18n="topDangerousDomains">🔴 Top Dangerous Domains</h4>
+          <div id="dangerousDomainsList" style="font-size: 11px; line-height: 1.6;">
+            <p style="color: var(--color-text-secondary);" data-i18n="noDangerousDomainsYet">No dangerous domains yet</p>
+          </div>
+        </div>
+
+        <!-- Settings Presets -->
+        <div style="background: var(--color-bg-secondary, #2a2a2a); padding: 12px; border-radius: 6px; margin-bottom: 16px;">
+          <h4 style="margin: 0 0 10px 0; font-size: 13px;" data-i18n="protectionPresets">⚡ Protection Presets</h4>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <button id="presetLightBtn" class="btn btn-secondary" style="width: 100%; padding: 8px; font-size: 11px;" data-i18n="presetLight">Light Browsing (Inform Only)</button>
+            <button id="presetBalancedBtn" class="btn btn-secondary" style="width: 100%; padding: 8px; font-size: 11px;" data-i18n="presetBalanced">Balanced (Cautious)</button>
+            <button id="presetSecurityBtn" class="btn btn-secondary" style="width: 100%; padding: 8px; font-size: 11px;" data-i18n="presetSecurity">Security Focused (Strict)</button>
+            <button id="presetParanoidBtn" class="btn btn-secondary" style="width: 100%; padding: 8px; font-size: 11px;" data-i18n="presetParanoid">Maximum Protection (Paranoid)</button>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div style="background: var(--color-bg-secondary, #2a2a2a); padding: 12px; border-radius: 6px;">
+          <h4 style="margin: 0 0 10px 0; font-size: 13px;" data-i18n="quickActions">⚙️ Quick Actions</h4>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <button id="quickExportBtn" class="btn btn-secondary" style="width: 100%; padding: 8px; font-size: 11px;" data-i18n="quickExportAllBtn">📤 Export All Data</button>
+            <button id="quickBackupBtn" class="btn btn-secondary" style="width: 100%; padding: 8px; font-size: 11px;" data-i18n="quickBackupSettingsBtn">💾 Backup Settings</button>
+            <button id="quickImportBtn" class="btn btn-secondary" style="width: 100%; padding: 8px; font-size: 11px;" data-i18n="quickImportSettingsBtn">📥 Import Settings</button>
+            <button id="quickResetBtn" class="btn btn-secondary" style="width: 100%; padding: 8px; font-size: 11px;" data-i18n="quickResetDefaultsBtn">🔄 Reset to Defaults</button>
+          </div>
+        </div>
+
+        <!-- Hidden file input for import -->
+        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+
+        <button id="backFromDashboardBtn" class="btn btn-primary" style="width: 100%; margin-top: 12px;" data-i18n="backButton">Back</button>
+      </div>
+    </div>
+
+    <!-- Help View -->
+    <div id="helpView" class="view">
+      <div class="help-content">
+        <h2 data-i18n="howLucidWorks">How LucidWebCode Works</h2>
+
+        <div class="help-section">
+          <h3 data-i18n="understandingRiskScores">Understanding Risk Scores</h3>
+          <div class="risk-guide">
+            <div class="risk-item">
+              <span class="risk-badge safe">0-20</span>
+              <div>
+                <strong data-i18n="riskSafeTitle">Safe</strong> - <span data-i18n="riskSafeDesc">No significant threats detected</span>
+              </div>
+            </div>
+            <div class="risk-item">
+              <span class="risk-badge low">21-40</span>
+              <div>
+                <strong data-i18n="riskLowTitle">Low Risk</strong> - <span data-i18n="riskLowDesc">Minor warnings, generally safe</span>
+              </div>
+            </div>
+            <div class="risk-item">
+              <span class="risk-badge medium">41-60</span>
+              <div>
+                <strong data-i18n="riskMediumTitle">Medium Risk</strong> - <span data-i18n="riskMediumDesc">Consider alternatives if available</span>
+              </div>
+            </div>
+            <div class="risk-item">
+              <span class="risk-badge high">61-80</span>
+              <div>
+                <strong data-i18n="riskHighTitle">High Risk</strong> - <span data-i18n="riskHighDesc">Serious threats detected</span>
+              </div>
+            </div>
+            <div class="risk-item">
+              <span class="risk-badge critical">81-100</span>
+              <div>
+                <strong data-i18n="riskCriticalTitle">Critical</strong> - <span data-i18n="riskCriticalDesc">Very dangerous, avoid if possible</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-section">
+          <h3 data-i18n="privacySectionTitle">Privacy</h3>
+          <p>✅ <span data-i18n="privacyLine1">LucidWebCode analyzes pages locally on your computer</span></p>
+          <p>✅ <span data-i18n="privacyLine2">Zero data transmission - nothing is sent to external servers</span></p>
+          <p>✅ <span data-i18n="privacyLine3">You have full control - clear data anytime</span></p>
+        </div>
+
+        <div class="help-section">
+          <h3 data-i18n="protectionLevelsExplained">Protection Levels Explained</h3>
+          <dl>
+            <dt data-i18n="informOnlyTitle">Inform Only</dt>
+            <dd data-i18n="informOnlyHelp">See all findings but never block or warn. Learn at your own pace.</dd>
+
+            <dt data-i18n="cautiousTitle">Cautious (Recommended)</dt>
+            <dd data-i18n="cautiousHelp">Warn on medium/high risk sites. Good balance of security and usability.</dd>
+
+            <dt data-i18n="strictTitle">Strict</dt>
+            <dd data-i18n="strictHelp">Ask before entering high-risk sites. Maximum protection.</dd>
+
+            <dt data-i18n="paranoidTitle">Paranoid</dt>
+            <dd data-i18n="paranoidHelp">Block all risky sites. Some legitimate sites may not work properly.</dd>
+          </dl>
+        </div>
+
+        <div class="help-section">
+          <h3 data-i18n="tipsSectionTitle">Tips</h3>
+          <ul>
+            <li data-i18n="tip1">Trust sites you recognize in settings to reduce false alarms</li>
+            <li data-i18n="tip2">Enable dark mode for easier reading at night</li>
+            <li data-i18n="tip3">Check details view to understand specific threats</li>
+            <li data-i18n="tip4">This extension complements, not replaces, other security tools</li>
+          </ul>
+        </div>
+
+        <div class="help-section">
+          <p style="font-size: 12px; color: var(--color-text-secondary)">
+            LucidWebCode v1.0.0 | Open Source | <a href="#" style="color: var(--color-primary)" data-i18n="reportIssuesLink">Report Issues</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="utils/constants.js"></script>
+  <script src="utils/browser-api.js"></script>
+  <script src="patterns.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

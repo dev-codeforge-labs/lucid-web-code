@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": ["coinhive.com", "coin-hive.com", "authedmine.com", "cnhv.co"],
+      "resourceTypes": ["script", "sub_frame", "xmlhttprequest", "websocket"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": ["jsecoin.com", "coinimp.com", "www.coinimp.com"],
+      "resourceTypes": ["script", "sub_frame", "xmlhttprequest", "websocket"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": ["crypto-loot.com", "cryptoloot.pro", "webminepool.com"],
+      "resourceTypes": ["script", "sub_frame", "xmlhttprequest", "websocket"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": ["minero.cc", "browsermine.com", "projectpoi.com"],
+      "resourceTypes": ["script", "sub_frame", "xmlhttprequest", "websocket"]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": ["monerominer.rocks", "ppoi.org", "reasedoper.pw"],
+      "resourceTypes": ["script", "sub_frame", "xmlhttprequest", "websocket"]
+    }
+  }
+]
